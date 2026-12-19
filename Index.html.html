@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pharmacy National Exit Exam – Sample Set 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#0f2e2a;--paper:#f6f7f4;--card:#fff;--line:#d5dbd6;--acc:#0f766e;--gold:#e0a526;--bad:#b3382c;--ok:#1f7a4d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px}
+h1{font:700 26px/1.2 Georgia,serif;margin:0 0 6px}h2{font:700 20px Georgia,serif;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:12px 0}
+.hd{background:var(--ink);color:#fff;padding:20px 16px}.hd .w{padding:0}.hd p{margin:4px 0 0;color:#bfd4cf}
+button{font:inherit;cursor:pointer;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:9px 16px;border-radius:8px}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tg{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tg a{flex:1 1 260px;text-decoration:none;color:var(--ink);background:#fff7e0;border:2px solid var(--gold);border-radius:8px;padding:10px 12px}
+.tg b{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}th:last-child,td:last-child{text-align:right}
+#bar{position:sticky;top:0;background:var(--ink);color:#fff;z-index:5}#bar .w{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+#tm{font:700 22px ui-monospace,Consolas,monospace}#tm.low{color:#ff9d8f}
+.crs{font-size:13px;color:var(--acc);font-weight:600}
+.q{font-size:18px;margin:6px 0 14px}
+.o{display:flex;gap:10px;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.o.s{border-color:var(--acc);background:#e3f3f0}.o i{font-style:normal;font-weight:700;min-width:20px}
+#nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin-top:10px}
+#nav button{padding:6px 0;font-size:13px}#nav .a{background:#cfe9e4}#nav .c{outline:3px solid var(--gold)}
+.row{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.big{font:700 54px Georgia,serif}.pass{color:var(--ok)}.fail{color:var(--bad)}
+.rv{border-left:5px solid var(--bad);padding-left:12px;margin:12px 0}.rv .g{color:var(--ok);font-weight:600}.rv .r{color:var(--bad)}
+.hide{display:none}
+</style></head><body>
+
+<div id="s0">
+<div class="hd"><div class="w"><h1>Pharmacy National Exit Exam – Sample Set 1</h1><p>Based on the Ministry of Education Test Blueprint (B.Pharm) · 100 MCQs · 60 minutes</p></div></div>
+<div class="w">
+<div class="card"><h2 style="margin-top:0">Before you start</h2>
+<p>• 100 multiple-choice questions, one correct answer each, covering all 15 exit-exam courses in the proportions of the blueprint.<br>
+• Time limit: <b>1 hour</b>. The exam submits itself when the timer reaches 00:00.<br>
+• Pass mark: <b>50%</b> (50 / 100). Your result and answer review appear after you finish.<br>
+• You can move between questions and change answers before you submit.</p>
+<button class="p" id="go">Start exam</button></div>
+<div class="card"><b>Join our Telegram channels for more materials and exams</b><div class="tg" id="tg0"></div></div>
+</div></div>
+
+<div id="s1" class="hide">
+<div id="bar"><div class="w"><span id="pr">Answered 0 / 100</span><span id="tm">60:00</span><button id="fin">Submit exam</button></div></div>
+<div class="w"><div class="card"><div class="crs" id="cr"></div><div class="q" id="qt"></div><div id="op"></div>
+<div class="row"><button id="pv">Previous</button><span id="qn"></span><button class="p" id="nx">Next</button></div></div>
+<div class="card"><b>Question navigator</b><div id="nav"></div></div></div></div>
+
+<div id="s2" class="hide"><div class="hd"><div class="w"><h1>Exam result</h1></div></div>
+<div class="w"><div class="card" style="text-align:center"><div class="big" id="sc"></div><div id="vd" style="font:700 24px Georgia,serif"></div><p id="sub"></p>
+<button class="p" onclick="location.reload()">Retake exam</button></div>
+<div class="card"><b>Join our Telegram channels for more materials and exams</b><div class="tg" id="tg2"></div></div>
+<div class="card"><h2 style="margin-top:0">Score by course</h2><table id="bk"></table></div>
+<div class="card"><h2 style="margin-top:0">Questions to review</h2><div id="rv"></div></div></div></div>
+
+<script>
+const CH=[["Join the FILE channel","Study materials, books and past exams","https://t.me/HOMEOFHEALTHANDPHARMACY"],["Join the EXAM channel","Practice exams and exit-exam updates","https://t.me/Health_ExitExam"]];
+// Each question: "question|A|B|C|D|index of correct option (0-3)"
+const D=[
+["Integrated Pharmacotherapeutics I–IV",[
+"Best initial antihypertensive for a patient with type 2 diabetes and albuminuria?|Atenolol|Lisinopril|Nifedipine IR|Clonidine|1",
+"Which regimen is the preferred first-line ART for adults in Ethiopia?|TDF + 3TC + DTG|AZT + 3TC + NVP|ABC + 3TC + LPV/r|d4T + 3TC + EFV|0",
+"First-line drug for terminating status epilepticus?|Oral carbamazepine|IV lorazepam|Oral valproate|IM phenytoin|1",
+"Drug of choice for anaphylaxis?|IV hydrocortisone|Oral cetirizine|IM epinephrine|Nebulised salbutamol|2",
+"Target INR for treating deep vein thrombosis with warfarin?|1.0–1.5|2.0–3.0|3.5–4.5|4.5–5.5|1",
+"Preferred initial pharmacotherapy for newly diagnosed type 2 diabetes without contraindications?|Glibenclamide|Insulin glargine|Metformin|Pioglitazone|2",
+"Preferred drug for relief of acute asthma symptoms?|Salbutamol|Montelukast|Budesonide|Theophylline|0",
+"Which antibiotic should be avoided in pregnancy?|Amoxicillin|Cephalexin|Azithromycin|Tetracycline|3",
+"Duration of the intensive phase (HRZE) of standard drug-susceptible TB treatment?|1 month|2 months|4 months|6 months|1",
+"First-line treatment of uncomplicated P. falciparum malaria in Ethiopia?|Chloroquine|Sulfadoxine-pyrimethamine|Artemether-lumefantrine|Quinine alone|2",
+"A standard H. pylori triple therapy contains:|PPI + amoxicillin + clarithromycin|PPI + metronidazole + ciprofloxacin|H2 blocker + antacid + sucralfate|PPI + doxycycline + rifampicin|0",
+"Digoxin toxicity is precipitated by:|Hyperkalaemia|Hypokalaemia|Hypernatraemia|Hypermagnesaemia|1",
+"Antidote for paracetamol overdose?|Flumazenil|Naloxone|Atropine|N-acetylcysteine|3",
+"Which drug reduces mortality in heart failure with reduced ejection fraction?|Carvedilol|Amlodipine|Nifedipine|Digoxin|0",
+"Initial antiplatelet loading in acute coronary syndrome?|Warfarin|Chewed aspirin|Clopidogrel only after 7 days|Ibuprofen|1",
+"Treatment of choice for primary hypothyroidism?|Propylthiouracil|Methimazole|Levothyroxine|Potassium iodide|2",
+"First immediate treatment of hyperkalaemia with ECG changes?|Oral Kayexalate|IV calcium gluconate|Oral furosemide|Spironolactone|1",
+"Initial fluid in diabetic ketoacidosis?|5% dextrose|0.9% sodium chloride|Dextran|Ringer's lactate with insulin bolus only|1",
+"Why is serum monitoring required for lithium?|Narrow therapeutic index|It is a prodrug|Zero-order kinetics only|High protein binding to albumin|0",
+"Induction therapy of choice for cryptococcal meningitis?|Fluconazole alone|Nystatin|Griseofulvin|Amphotericin B|3"]],
+["Internal Medicine Clerkship",[
+"Most common cause of chronic kidney disease worldwide?|Diabetes mellitus|Kidney stones|Gout|Malaria|0",
+"Deep, laboured (Kussmaul) breathing is typical of:|Pulmonary embolism|Diabetic ketoacidosis|Asthma|Pneumothorax|1",
+"Diuretic of choice for ascites due to cirrhosis?|Furosemide alone|Mannitol|Spironolactone|Acetazolamide|2",
+"Secondary prophylaxis of rheumatic fever uses:|Benzathine penicillin G|Oral ciprofloxacin|Gentamicin|Doxycycline|0",
+"Typical finding in iron-deficiency anaemia?|Macrocytosis, high ferritin|Microcytic hypochromic cells, low ferritin|Normocytic cells, high MCV|Target cells only with high iron|1"]],
+["Pediatrics Clerkship",[
+"Zinc supplementation for a child with diarrhoea (over 6 months) is:|10 mg for 3 days|20 mg for 10 days|50 mg for 5 days|100 mg for 14 days|1",
+"Treatment of uncomplicated severe acute malnutrition at home uses:|Plain cow's milk|Sugar water|RUTF|Fruit juice|2",
+"Fast breathing in a child aged 2–11 months is:|≥ 30 breaths/min|≥ 40 breaths/min|≥ 50 breaths/min|≥ 70 breaths/min|2",
+"Usual paracetamol dose for a child?|1–2 mg/kg|15 mg/kg per dose|50 mg/kg per dose|100 mg/kg per dose|1",
+"Vitamin A dose for a child aged 6–11 months?|50,000 IU|100,000 IU|200,000 IU|400,000 IU|1"]],
+["Ambulatory Care Clerkship",[
+"First-line controller therapy for persistent asthma?|Oral prednisolone daily|Inhaled corticosteroid|Salbutamol regularly|Antihistamine|1",
+"Usual HbA1c target for most non-pregnant adults with type 2 diabetes?|< 7%|< 10%|< 12%|< 3%|0",
+"Which drug is used for smoking-cessation therapy?|Varenicline|Metoprolol|Omeprazole|Loratadine|0",
+"Levonorgestrel emergency contraception is best taken within:|7 days|72 hours|10 days|2 weeks|1",
+"Preferred statin intensity for established atherosclerotic CVD (age ≤ 75)?|Low-dose simvastatin 5 mg|High-intensity (e.g., atorvastatin 40–80 mg)|Fenofibrate|Niacin only|1"]],
+["Pharmacology I & II",[
+"Mechanism of aspirin?|Irreversible COX inhibition|Reversible H1 blockade|Beta-lactamase inhibition|Sodium channel blockade|0",
+"Which beta-blocker is non-selective and best avoided in asthma?|Atenolol|Bisoprolol|Propranolol|Metoprolol|2",
+"Common adverse effect of ACE inhibitors?|Dry cough|Gynaecomastia|Gingival hyperplasia|Hirsutism|0",
+"Penicillins act by:|Inhibiting protein synthesis (30S)|Inhibiting cell-wall synthesis|Inhibiting DNA gyrase|Inhibiting folate synthesis|1",
+"Fluoroquinolones inhibit:|Peptidyl transferase|DNA-dependent RNA polymerase|DNA gyrase / topoisomerase IV|Dihydrofolate reductase|2",
+"Specific antagonist for morphine overdose?|Flumazenil|Naloxone|Physostigmine|Pralidoxime|1",
+"Antidote for heparin overdose?|Vitamin K|Protamine sulfate|Idarucizumab|Tranexamic acid only|1",
+"A potent CYP450 enzyme inducer is:|Rifampicin|Ketoconazole|Cimetidine|Grapefruit juice|0",
+"Omeprazole acts by inhibiting:|H2 receptors|Gastric H⁺/K⁺-ATPase|Muscarinic receptors|Gastrin release only|1",
+"Bioavailability of a drug given intravenously is:|0%|50%|75%|100%|3"]],
+["Pharmaceutical Analysis I & II",[
+"A primary standard for standardising NaOH is:|Potassium hydrogen phthalate|Sodium hydroxide|Hydrochloric acid|Potassium permanganate|0",
+"Suitable indicator for titrating a weak acid with a strong base?|Methyl orange|Methyl red|Phenolphthalein|Bromocresol green|2",
+"The Beer–Lambert law is:|A = εbc|A = k/c|T = A × c|A = log(b/c)|0",
+"The ultraviolet region spans about:|200–400 nm|400–700 nm|700–1000 nm|1–10 nm|0",
+"The most common HPLC detector for pharmaceutical analysis is:|Refractometer|UV-Vis detector|Flame ionisation|Mass spectrometer only|1",
+"Rf in chromatography equals:|Solvent front ÷ solute distance|Solute distance ÷ solvent front distance|Retention time × flow rate|Volume ÷ mass|1",
+"Weak bases are usually titrated in non-aqueous medium using:|Water|Methanol–water|Glacial acetic acid with perchloric acid|Dilute HCl|2",
+"Karl Fischer titration determines:|Water content|Chloride content|Ash value|Optical rotation|0",
+"Precision describes:|Closeness to the true value|Closeness of repeated measurements to each other|Lowest detectable amount|The slope of a curve|1",
+"Infrared spectroscopy is mainly used to identify:|Molecular mass|Functional groups|Optical purity|Particle size|1"]],
+["Physical Pharmacy & Pharmaceutics I & II",[
+"Stokes' law describes:|Sedimentation rate of particles in a suspension|Viscosity of gases|Drug absorption rate|Tablet disintegration|0",
+"An emulsifier with HLB 8–18 mainly produces:|w/o emulsions|o/w emulsions|Suspensions|Gels|1",
+"Half-life of a first-order reaction is:|0.693/k|k/0.693|0.5/k²|[A]₀/2k|0",
+"Enteric-coated tablets are designed to dissolve:|In the stomach at pH 1–2|In saliva|In the intestine at higher pH|Only in the rectum|2",
+"Magnesium stearate in tablets acts as:|Disintegrant|Lubricant|Binder|Diluent|1",
+"An isotonic sodium chloride solution is:|0.09% w/v|0.9% w/v|9% w/v|3% w/v|1",
+"The Noyes–Whitney equation describes:|Dissolution rate|Rheology|Zeta potential|Osmotic pressure|0",
+"A common suppository base that melts at body temperature:|Cocoa butter|Paraffin|Bees wax alone|Talc|0",
+"Henderson–Hasselbalch equation for a weak acid:|pH = pKa + log([A⁻]/[HA])|pH = pKa − log[A⁻]|pH = 14 − pKa|pH = log Ka|0",
+"A Newtonian fluid has:|Viscosity that increases with shear rate|Viscosity independent of shear rate|A yield value|Thixotropy|1",
+"Shelf life (t90) for a first-order degradation is:|0.105/k|0.693/k|k/0.105|1/k²|0",
+"The largest standard hard-gelatin capsule size is:|5|0|000|1|2",
+"Above the CMC, surfactant molecules form:|Crystals|Micelles|Precipitates|Gases|1"]],
+["Pharmacognosy",[
+"Digoxin is obtained from:|Digitalis lanata|Cinchona bark|Papaver somniferum|Rauwolfia|0",
+"Morphine is obtained from:|Atropa belladonna|Papaver somniferum|Datura stramonium|Cannabis sativa|1",
+"Artemisinin is obtained from:|Artemisia annua|Cinchona ledgeriana|Catharanthus roseus|Taxus brevifolia|0",
+"Quinine is obtained from:|Rauwolfia serpentina|Cinchona bark|Ephedra|Cassia|1",
+"Senna leaf acts as a laxative due to:|Tannins|Anthraquinone glycosides|Alkaloids|Mucilage|1"]],
+["Industrial Pharmacy",[
+"A set of rules ensuring products are consistently produced and controlled to quality standards:|GMP|GCP|GPP|GLP only|0",
+"In wet granulation, the binder is added as:|Dry lubricant|Solution or paste|Gas|Sterile solution only|1",
+"Standard autoclave conditions:|100 °C for 5 min|121 °C for 15 min at 15 psi|60 °C for 1 h|200 °C for 5 s|1",
+"HEPA filters remove at least what percentage of 0.3 µm particles?|50%|75%|90%|99.97%|3",
+"The usual friability limit for uncoated tablets is:|Not more than 1% weight loss|Not more than 10%|Not less than 5%|None|0"]],
+["Drug Supply Management",[
+"In ABC analysis, 'A' items represent:|Low value, many items|High consumption value, few items|Expired items|Free-donated items|1",
+"VEN analysis classifies drugs by:|Cost only|Criticality: vital, essential, non-essential|Supplier|Shelf life only|1",
+"FEFO means:|First expired, first out|Fast and efficient, first order|First entered, final out|Fixed expiry, free order|0",
+"Vaccines should be stored in the cold chain at:|−20 °C|2–8 °C|15–25 °C|30–40 °C|1"]],
+["Introduction to Pharmacoeconomics",[
+"Cost-effectiveness analysis measures outcomes in:|Monetary units|Natural units (e.g., life-years gained)|QALYs only|Utility scores only|1",
+"Cost-utility analysis uses which outcome?|QALY|Blood pressure|Mortality count only|Cost per tablet|0"]],
+["Pharmacy Law & Professional Ethics",[
+"Respecting a patient's right to make decisions is the principle of:|Justice|Beneficence|Autonomy|Non-maleficence|2",
+"The national regulatory authority for medicines in Ethiopia is:|EFDA|EPHI|FMHACA only for hospitals|EPSA|0",
+"Patient confidentiality may be broken when:|A friend asks|Required by law or to prevent serious harm|A salesperson requests|The patient is rude|1"]],
+["Drug Informatics",[
+"Original research published in a journal is a:|Primary source|Secondary source|Tertiary source|Reference book|0",
+"PICO stands for:|Population, Intervention, Comparison, Outcome|Patient, Illness, Cost, Outcome|Pharmacy, Intervention, Care, Order|Population, Incidence, Control, Odds|0"]],
+["Pharmacy Practice",[
+"Rational use of medicines means patients receive medicines:|In the most expensive form|Appropriate to clinical needs, at the right dose, duration, and lowest cost|Without counselling|Based on demand only|1",
+"In a SOAP note, 'S' stands for:|Subjective|Safety|Stock|Sign|0",
+"The abbreviation 'QID' means:|Once daily|Twice daily|Three times daily|Four times daily|3",
+"A hypertensive patient with no antihypertensive treatment has which drug-related problem?|Needs additional drug therapy|Adverse reaction|Too high dose|Non-adherence|0",
+"Narcotic and psychotropic drugs should be stored:|On open shelves|In a locked, secure cabinet|In the refrigerator|At the front desk|1",
+"The pharmaceutical-care concept was popularised by:|Hepler and Strand|Fleming|Pasteur|Paracelsus|0",
+"Type A adverse drug reactions are:|Dose-dependent and predictable|Immune and unpredictable|Always fatal|Unrelated to dose|0",
+"Counsel a patient on metronidazole to avoid alcohol because of:|Disulfiram-like reaction|Reduced absorption|Photosensitivity|Vitamin deficiency|0",
+"Which item is essential on a dispensed medicine label?|Patient name, drug, strength, and directions|Pharmacist's age|Weather|Pharmacy profit|0"]],
+["Communication Skills for Pharmacists",[
+"Which is an open-ended question?|Do you take your tablet daily?|Tell me how you take this medicine.|Is it clear?|Do you smoke?|1",
+"Active listening includes:|Interrupting often|Eye contact and paraphrasing|Looking at the phone|Giving advice immediately|1"]]
+];
+const $=id=>document.getElementById(id),shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tg=h=>CH.map(c=>`<a href="${c[2]}" target="_blank" rel="noopener"><b>${c[0]}</b>${c[1]}<br><u>${c[2]}</u></a>`).join('');
+$('tg0').innerHTML=tg();$('tg2').innerHTML=tg();
+const Q=[];D.forEach((c,ci)=>c[1].forEach(s=>{const p=s.split('|'),k=+p[5],o=p.slice(1,5).map((t,i)=>({t,ok:i===k}));Q.push({c:c[0],q:p[0],o:shuf(o),a:-1})}));
+let cur=0,left=3600,tid,done=false;
+function show(){const q=Q[cur];$('cr').textContent=q.c;$('qt').textContent=(cur+1)+'. '+q.q;
+$('op').innerHTML=q.o.map((o,i)=>`<button class="o${q.a===i?' s':''}" data-i="${i}"><i>${'ABCD'[i]}</i><span>${o.t}</span></button>`).join('');
+$('op').querySelectorAll('button').forEach(b=>b.onclick=()=>{q.a=+b.dataset.i;show()});
+$('qn').textContent=`Question ${cur+1} of ${Q.length}`;$('pv').disabled=cur===0;$('nx').disabled=cur===Q.length-1;
+$('pr').textContent=`Answered ${Q.filter(x=>x.a>=0).length} / ${Q.length}`;
+$('nav').innerHTML=Q.map((x,i)=>`<button class="${x.a>=0?'a':''} ${i===cur?'c':''}" data-n="${i}">${i+1}</button>`).join('');
+$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.n;show();scrollTo(0,0)})}
+function tick(){left--;const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('tm').textContent=m+':'+s;$('tm').className=left<=300?'low':'';if(left<=0)finish(true)}
+$('go').onclick=()=>{$('s0').classList.add('hide');$('s1').classList.remove('hide');show();tid=setInterval(tick,1000)};
+$('pv').onclick=()=>{cur--;show();scrollTo(0,0)};$('nx').onclick=()=>{cur++;show();scrollTo(0,0)};
+let arm=false;$('fin').onclick=()=>{const un=Q.filter(x=>x.a<0).length;if(!arm){arm=true;$('fin').textContent=un?`${un} unanswered – confirm submit`:'Confirm submit';setTimeout(()=>{arm=false;$('fin').textContent='Submit exam'},5000)}else finish(false)};
+function finish(auto){if(done)return;done=true;clearInterval(tid);$('s1').classList.add('hide');$('s2').classList.remove('hide');scrollTo(0,0);
+const ok=Q.filter(x=>x.a>=0&&x.o[x.a].ok).length,pct=ok;
+$('sc').textContent=`${ok} / ${Q.length}`;const p=pct>=50;$('vd').textContent=p?'PASS':'FAIL';$('vd').className=p?'pass':'fail';
+$('sub').textContent=`${pct}% · pass mark 50% · time used ${Math.floor((3600-left)/60)} min ${(3600-left)%60} s${auto?' (time expired)':''}`+(p?'. Well done! Keep practising.':'. Review the answers below and try again.');
+const by={};Q.forEach(x=>{by[x.c]=by[x.c]||[0,0];by[x.c][1]++;if(x.a>=0&&x.o[x.a].ok)by[x.c][0]++});
+$('bk').innerHTML='<tr><th>Course</th><th>Correct</th></tr>'+Object.entries(by).map(([k,v])=>`<tr><td>${k}</td><td>${v[0]} / ${v[1]}</td></tr>`).join('');
+$('rv').innerHTML=Q.map((x,i)=>x.a>=0&&x.o[x.a].ok?'':`<div class="rv"><div class="crs">${x.c}</div><b>${i+1}. ${x.q}</b><div class="r">Your answer: ${x.a>=0?x.o[x.a].t:'Not answered'}</div><div class="g">Correct answer: ${x.o.find(o=>o.ok).t}</div></div>`).join('')||'<p>All answers correct!</p>'}
+</script></body></html>
